@@ -19,7 +19,7 @@ There are many ways you can contribute to Goyo:
 Before you start contributing, make sure you have the following installed:
 
 - **Zola**: v0.23.6 or later (Tera 2) ([Installation Guide](https://www.getzola.org/documentation/getting-started/installation/))
-- **Just**: Task runner for build automation ([Installation Guide](https://github.com/casey/just))
+- **Ruto**: Task runner for build automation ([Installation Guide](https://github.com/hahwul/ruto))
 - **Git**: For version control
 
 ### Setting Up Your Development Environment
@@ -47,12 +47,12 @@ Before you start contributing, make sure you have the following installed:
 
 4. **Build the Site**:
    ```bash
-   just build
+   ruto build
    ```
 
 5. **Start the Development Server**:
    ```bash
-   just dev
+   ruto dev
    ```
    
    The site will be available at `http://127.0.0.1:1111`.
@@ -91,9 +91,9 @@ Before you start contributing, make sure you have the following installed:
 
 3. **Test Locally**: Build and test your changes:
    ```bash
-   just build
+   ruto build
    zola check --skip-external-links
-   just dev
+   ruto dev
    ```
 
 4. **Commit Your Changes**:
@@ -135,10 +135,10 @@ goyo/
 
 ```bash
 # Build the site
-just build
+ruto build
 
 # Start development server
-just dev
+ruto dev
 
 # Check internal links
 zola check --skip-external-links

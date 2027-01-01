@@ -143,7 +143,7 @@ This setup ensures:
 ### Notes
 
 * Switching between built-in themes **does not require rebuilding CSS**
-* Rebuilding with `just theme-css` is only needed when:
+* Rebuilding with `ruto theme-css` is only needed when:
 
     * adding or modifying custom themes
     * updating the GOYO theme submodule
@@ -157,18 +157,18 @@ If you want a **real theme** (light/dark aware, reusable, switchable), follow th
 
 ### Prerequisite
 
-#### `just` is required
+#### `ruto` is required
 
-GOYO uses **`just`** to simplify the Tailwind build process.
+GOYO uses **`ruto`** to simplify the Tailwind build process.
 
-Make sure `just` is installed on your system before running:
+Make sure `ruto` is installed on your system before running:
 
 ```bash
-just theme-css
+ruto theme-css
 ```
 
 Installation instructions are available at:
-[https://github.com/casey/just](https://github.com/casey/just)
+[https://github.com/hahwul/ruto](https://github.com/hahwul/ruto)
 
 ### Step 1 — Generate a daisyUI theme
 
@@ -293,11 +293,11 @@ module.exports = {
 That’s all — Goyo handles the rest.
 
 
-#### `justfile` (project root)
+#### `Rutofile` (project root)
 
-```make
+```text
 theme-css:
-    @test -x src/tailwindcss || (echo "❌ Tailwind not installed. Run: just setup-tailwind-linux"; exit 1)
+    test -x src/tailwindcss || (echo "❌ Tailwind not installed. Run: ruto setup-tailwind-linux"; exit 1)
     src/tailwindcss -c src/tailwind.config.js -i src/main.css -o themes/goyo/static/css/main.css --minify
 
 setup-tailwind-linux:
@@ -316,15 +316,15 @@ setup-tailwind-macos:
 Run:
 
 ```bash
-just theme-css
+ruto theme-css
 ```
 
 If Tailwind is not installed yet:
 
 ```bash
-just setup-tailwind-linux
+ruto setup-tailwind-linux
 # or
-just setup-tailwind-macos
+ruto setup-tailwind-macos
 ```
 
 
@@ -348,7 +348,7 @@ default_theme_dark = "my-theme"
 When you run:
 
 ```bash
-just theme-css
+ruto theme-css
 ```
 
 Tailwind generates CSS and **overwrites** the following file:
@@ -391,7 +391,7 @@ Any time you:
 you **must** run:
 
 ```bash
-just theme-css
+ruto theme-css
 ```
 
 This ensures the generated CSS stays in sync with your configuration.
@@ -412,5 +412,5 @@ This ensures the generated CSS stays in sync with your configuration.
 | --------------- | ------------------------------------------- |
 | Override styles | `static/css/custom-main.css`                |
 | Create a theme  | daisyUI generator → `goyo-themes.custom.js` |
-| Build CSS       | `just theme-css`                            |
-| Update Goyo     | `git submodule update` → `just theme-css`   |
+| Build CSS       | `ruto theme-css`                            |
+| Update Goyo     | `git submodule update` → `ruto theme-css`   |

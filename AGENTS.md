@@ -17,11 +17,10 @@ tar -xzf zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz
 sudo mv zola /usr/local/bin/
 zola --version  # Should show: zola 0.23.6
 
-# Install Just (task runner)
-wget https://github.com/casey/just/releases/download/1.42.4/just-1.42.4-x86_64-unknown-linux-musl.tar.gz
-tar -xzf just-1.42.4-x86_64-unknown-linux-musl.tar.gz
-sudo mv just /usr/local/bin/
-just --version  # Should show: just 1.42.4
+# Install Ruto on Debian or Ubuntu (x86_64)
+wget https://github.com/hahwul/ruto/releases/download/v0.1.0/ruto-v0.1.0-linux-x86_64.deb
+sudo apt install ./ruto-v0.1.0-linux-x86_64.deb
+ruto --version
 ```
 
 ### Project Setup
@@ -29,22 +28,22 @@ Bootstrap the project dependencies:
 
 ```bash
 # Setup dependencies for Linux (x86_64)
-just setup-linux
+ruto setup-linux
 
 # OR Setup dependencies for macOS (Apple Silicon)
-# just setup-macos
+# ruto setup-macos
 
 # Verify TailwindCSS works
 src/tailwindcss --help
 ```
 
-**NOTE:** `just setup-macos` downloads the ARM64 version of TailwindCSS. For Intel Macs or other architectures, you may need to download the correct binary manually to `src/tailwindcss`.
+**NOTE:** `ruto setup-macos` downloads the ARM64 version of TailwindCSS. For Intel Macs or other architectures, you may need to download the correct binary manually to `src/tailwindcss`.
 
 ### Build Process
 Build the complete site:
 
 ```bash
-just build
+ruto build
 ```
 
 **TIMING:** Build completes in ~0.5 seconds. NEVER CANCEL builds - they complete quickly.
@@ -59,7 +58,7 @@ This command:
 Start the development server:
 
 ```bash
-just dev
+ruto dev
 ```
 
 This runs the build process then starts the Zola development server at `http://127.0.0.1:1111`. The server automatically rebuilds on file changes.
@@ -74,10 +73,10 @@ Always run these validation steps after making changes:
 zola check --skip-external-links
 
 # Clean build test
-rm -rf public && just build
+rm -rf public && ruto build
 
 # Verify dev server works
-just dev  # Then test http://127.0.0.1:1111 in another terminal
+ruto dev  # Then test http://127.0.0.1:1111 in another terminal
 ```
 
 ## Manual Validation Requirements
@@ -143,7 +142,7 @@ After making any changes to the theme or content:
 │   ├── goyo.css             # Goyo theme CSS overrides
 │   └── tailwind.config.js   # TailwindCSS configuration
 ├── public/                  # Generated site (created by build, gitignored)
-├── justfile                 # Build automation tasks (build, dev, setup-macos, setup-linux, update-dependencies)
+├── Rutofile                 # Build automation tasks (build, dev, setup-macos, setup-linux, update-dependencies)
 ├── config.toml             # Zola site configuration (base_url, languages, navigation, theme settings)
 ├── theme.toml              # Theme metadata
 ├── CONTRIBUTING.md         # Contribution guidelines
@@ -154,23 +153,23 @@ After making any changes to the theme or content:
 ### Key Commands Reference
 ```bash
 # List all available tasks
-just
+ruto
 
 # Setup dependencies
-just setup-macos   # For macOS ARM64 systems
-just setup-linux   # For Linux x86_64 systems
+ruto setup-macos   # For macOS ARM64 systems
+ruto setup-linux   # For Linux x86_64 systems
 
 # Update DaisyUI dependencies only
-just update-dependencies
+ruto update-dependencies
 
 # Build only
-just build
+ruto build
 
 # Build and serve with live reload
-just dev
+ruto dev
 
 # Clean build
-rm -rf public && just build
+rm -rf public && ruto build
 
 # Internal link checking
 zola check --skip-external-links
@@ -227,7 +226,7 @@ Key configuration sections:
 
 2. **Binary Dependencies**: The `src/tailwindcss` binary is excluded from git (in .gitignore) and must be downloaded after each fresh clone.
 
-3. **macOS Setup**: Use `just setup-macos` for Apple Silicon Macs. For Intel Macs, use the manual x86_64 setup (download the binary to `src/tailwindcss` and make it executable).
+3. **macOS Setup**: Use `ruto setup-macos` for Apple Silicon Macs. For Intel Macs, use the manual x86_64 setup (download the binary to `src/tailwindcss` and make it executable).
 
 ## Time Expectations
 
@@ -241,7 +240,7 @@ Key configuration sections:
 
 The project requires these exact versions:
 - **Zola**: v0.23.6+ (static site generator, Tera 2)
-- **Just**: v1.42.4+ (task runner) 
+- **Ruto**: v0.1.0+ (task runner)
 - **TailwindCSS**: v4.x (downloaded binary, architecture-specific)
 - **DaisyUI**: v5.x (JavaScript libraries)
 
