@@ -19,7 +19,7 @@ Thank you for contributing to Goyo!
 
 ## Setup
 
-Prerequisites: Zola v0.21.0+, Just, Git
+Prerequisites: Zola v0.21.0+, Ruto, Git
 
 ```bash
 # Fork and clone
@@ -35,8 +35,8 @@ curl -sLo src/daisyui.js https://github.com/saadeghi/daisyui/releases/latest/dow
 curl -sLo src/daisyui-theme.js https://github.com/saadeghi/daisyui/releases/latest/download/daisyui-theme.js
 
 # Build and run
-just build
-just dev  # http://127.0.0.1:1111
+ruto build
+ruto dev  # http://127.0.0.1:1111
 ```
 
 ## Guidelines
@@ -62,7 +62,7 @@ just dev  # http://127.0.0.1:1111
 ```bash
 git checkout -b feature/your-feature
 # Make changes
-just build && zola check --skip-external-links
+ruto build && zola check --skip-external-links
 git commit -m "Add feature: description"
 git push origin feature/your-feature
 ```
@@ -78,8 +78,8 @@ Open PR at [github.com/hahwul/goyo](https://github.com/hahwul/goyo)
 ## Common Tasks
 
 ```bash
-just build                          # Build site
-just dev                            # Development server
+ruto build                          # Build site
+ruto dev                            # Development server
 zola check --skip-external-links    # Check links
 rm -rf public                       # Clean build
 ```

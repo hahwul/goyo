@@ -19,7 +19,7 @@ Goyo에 기여해주셔서 감사합니다!
 
 ## 설정
 
-사전 요구사항: Zola v0.21.0+, Just, Git
+사전 요구사항: Zola v0.21.0+, Ruto, Git
 
 ```bash
 # 포크 및 클론
@@ -35,8 +35,8 @@ curl -sLo src/daisyui.js https://github.com/saadeghi/daisyui/releases/latest/dow
 curl -sLo src/daisyui-theme.js https://github.com/saadeghi/daisyui/releases/latest/download/daisyui-theme.js
 
 # 빌드 및 실행
-just build
-just dev  # http://127.0.0.1:1111
+ruto build
+ruto dev  # http://127.0.0.1:1111
 ```
 
 ## 가이드라인
@@ -62,7 +62,7 @@ just dev  # http://127.0.0.1:1111
 ```bash
 git checkout -b feature/your-feature
 # 변경 작업
-just build && zola check --skip-external-links
+ruto build && zola check --skip-external-links
 git commit -m "Add feature: description"
 git push origin feature/your-feature
 ```
@@ -78,8 +78,8 @@ git push origin feature/your-feature
 ## 일반 작업
 
 ```bash
-just build                          # 사이트 빌드
-just dev                            # 개발 서버
+ruto build                          # 사이트 빌드
+ruto dev                            # 개발 서버
 zola check --skip-external-links    # 링크 확인
 rm -rf public                       # 빌드 정리
 ```
