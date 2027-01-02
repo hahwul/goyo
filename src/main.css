@@ -262,6 +262,14 @@
         @apply bg-base-300/50 text-base-content/80 border border-base-content/10;
     }
 
+    /* Scale inline code with the heading (same 14/16 ratio as body text) */
+    :is(h1, h2, h3, h4, h5, h6) code {
+        /* Keep the chip clear of the h2 underline (overrides daisyUI .prose code) */
+        @apply py-0!;
+        font-size: 0.875em;
+        line-height: inherit;
+    }
+
     /* Blockquotes */
     blockquote {
         @apply text-base-content/90 italic;
